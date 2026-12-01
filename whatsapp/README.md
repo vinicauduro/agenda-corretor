@@ -74,9 +74,9 @@ senhas: ela é usada na página de teste e no endereço do webhook (passo 7).
 2. Salve no Supabase como segredo **`IMOVEIS_XML_URL`**.
 3. Supabase › **Edge Functions › importar-imoveis › Test** (ou *Invoke*): deve responder algo
    como `{"importados": 85, "desativados": 0}`.
-4. Atualização automática: Supabase › **Integrations › Cron › Create job**. Nome
-   "importar-imoveis", agenda `17 * * * *` (de hora em hora), tipo **Supabase Edge Function**,
-   função `importar-imoveis`, método POST.
+4. Atualização automática: o próprio assistente baixa o XML de novo, antes de responder, quando o
+   catálogo está há mais de 3 horas sem atualizar (segredo opcional `CATALOGO_MAX_HORAS` muda esse
+   prazo). Não precisa de agendamento. Para atualizar na hora, use o **Test** do passo 3.
 
 ### 6. Testar sem WhatsApp
 Abra **https://vinicauduro.github.io/agenda-corretor/whatsapp/testar.html**, informe a chave do
