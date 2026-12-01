@@ -6,6 +6,7 @@
 //         WhatsApp: devolve as respostas em vez de enviá-las (também exige a chave).
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import { type Contexto, ecoDoAgente, enviarResposta, PAUSA_HORAS, responder } from "../_shared/agente.ts";
+import { garantirCatalogoAtualizado } from "../_shared/catalogo.ts";
 import { agenteLiberado, assinaturaValida, type Evento, lerWebhook } from "../_shared/whatsapp.ts";
 
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void };
@@ -58,6 +59,7 @@ async function atender(telefone: string, msgId: number) {
   if (!ok) return;
   const ctx: Contexto = { db, telefone, nome, simular: false, saidas: [] };
   try {
+    await garantirCatalogoAtualizado(db);
     await responder(ctx);
   } catch (err) {
     console.error("erro ao responder", telefone, err);
